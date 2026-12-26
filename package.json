@@ -1,0 +1,1 @@
+{"description":"Evidence-first VALORANT scouting board MVP with synthetic sample data.","license":"ISC","name":"angle-ledger","private":true,"scripts":{"start":"node server.mjs","test":"node --test"},"type":"module","version":"0.1.0"}

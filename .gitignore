@@ -1,0 +1,17 @@
+# Never commit raw or derived GRID data.
+*.zst
+*.jsonl
+*.ndjson
+*.parquet
+*.sqlite
+*.sqlite3
+*.db
+grid-data/
+data/raw/
+data/derived/
+meta/
+
+# Local tooling and dependencies
+node_modules/
+.DS_Store
+*.log

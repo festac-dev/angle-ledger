@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angle Ledger — Scout the habit. See the evidence.</title>
+  <meta name="description" content="Evidence-first VALORANT scouting board with tendency receipts, uncertainty, and anti-strat cards.">
+  <meta name="theme-color" content="#14171f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Angle Ledger — Scout the habit. See the evidence.">
+  <meta property="og:description" content="Evidence-first VALORANT scouting board: ranked tendencies with count, denominator, uncertainty, recency, and anti-strat cards.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#controls">Skip to scouting filters</a>
+  <noscript><p class="noscript">Angle Ledger needs JavaScript to render the scouting board. The methodology and data-honesty notes below still apply.</p></noscript>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Angle Ledger home">
+      <span class="brand-mark" aria-hidden="true">∠</span>
+      <span>Angle Ledger</span>
+    </a>
+    <p class="tagline">Scout the habit. See the evidence.</p>
+    <span class="sample-pill" id="samplePill">Synthetic sample data</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">VAL / Game Changers tactical scouting</p>
+        <h1>Which opponent habit is real?</h1>
+        <p class="lede">Angle Ledger ranks repeatable early-round setups and shows the receipt behind every claim: count, denominator, uncertainty, recency, trend, and one practical response.</p>
+      </div>
+      <aside class="hero-note" aria-label="Data honesty note">
+        <strong>Demo data notice</strong>
+        <p id="sampleNotice"></p>
+        <p>Replace <code>data.mjs</code> with aggregate GRID results before any real submission claim.</p>
+      </aside>
+    </section>
+
+    <section class="controls" id="controls" aria-label="Scouting filters">
+      <label>Opponent
+        <select id="teamFilter"></select>
+      </label>
+      <label>Map
+        <select id="mapFilter"></select>
+      </label>
+      <label>Side
+        <select id="sideFilter">
+          <option>Defense</option>
+          <option>Attack</option>
+        </select>
+      </label>
+      <div class="layer-toggle" role="group" aria-label="Evidence layer">
+        <button type="button" data-layer="Operator" class="active" aria-pressed="true">Operator setups</button>
+        <button type="button" data-layer="Utility" aria-pressed="false">Utility cast origins</button>
+      </div>
+    </section>
+
+    <section class="board-grid">
+      <article class="panel map-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Schematic board</p>
+            <h2 id="boardTitle">—</h2>
+          </div>
+          <p class="board-note" id="boardNote">Original abstract layout. No game artwork.</p>
+        </div>
+        <div id="mapBoard" class="map-board" role="img" aria-label="Heatmap of selected tendencies"></div>
+        <div class="legend" aria-label="Heatmap legend">
+          <span><i class="dot strong"></i>Strong evidence</span>
+          <span><i class="dot watch"></i>Watch</span>
+          <span><i class="dot thin"></i>Thin sample</span>
+          <span>Number = rounds with event / rounds observed</span>
+        </div>
+      </article>
+
+      <article class="panel receipt-panel" aria-live="polite">
+        <p class="eyebrow">Top tendency receipt</p>
+        <div id="receipt"></div>
+      </article>
+    </section>
+
+    <section class="panel ranking-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Ranked tendencies</p>
+          <h2>Evidence before percentages</h2>
+        </div>
+        <div class="actions">
+          <button type="button" id="copySummary">Copy coach summary</button>
+          <button type="button" id="printReport">Print one-page report</button>
+        </div>
+      </div>
+      <div id="ranking" class="ranking"></div>
+      <p class="copy-status" id="copyStatus" role="status"></p>
+    </section>
+
+    <section class="method panel">
+      <p class="eyebrow">Methodology</p>
+      <h2>Transparent scoring, no black box</h2>
+      <div class="method-grid">
+        <p><strong>Rate</strong> = rounds with the event ÷ rounds observed. Event count is shown separately because one round can contain multiple casts.</p>
+        <p><strong>Uncertainty</strong> uses a 95% Wilson interval. A high rate on eight rounds stays visibly uncertain.</p>
+        <p><strong>Predictability score</strong> combines concentration, sample adequacy, recency, and split-half stability on a 0–100 scale. It is a ranking aid, not a win probability.</p>
+        <p><strong>Utility points</strong> are cast origins. The product must never claim they are landing locations unless a future data source proves that.</p>
+        <p><strong>Evidence states:</strong> thin sample below 12 observed rounds; strong at 20+ observed rounds and 8+ rounds with the event; otherwise watch.</p>
+        <p><strong>Anti-strat cards</strong> are coaching prompts tied to zone and timing. They are not guaranteed counters and do not claim causation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Angle Ledger MVP</span>
+    <span>Aggregate-only design · No raw match data in the browser bundle</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
