@@ -1,0 +1,7 @@
+{
+  "engine": { "runId": "festac-dev-efficiency-trend", "tradingRuntime": { "moduleHostId": "BACKTESTER-001", "environment": "backtest", "loadState": false, "saveState": false, "orderCoordinator": { "logEvents": false } } },
+  "venues": [ { "venue": "SIM", "omsType": "netting", "accountType": "cash", "startingBalances": ["1000000 USDT", "10 BTC"], "barExecution": "ohlcPath" } ],
+  "data": [ { "catalogPath": "./catalog", "dataKind": "bars", "candleSeries": "bx-candle:v2/SIM/BTCUSDT/minute/1/last/provider" } ],
+  "strategies": [ { "providerId": "bytex.importable", "name": "Bytex.Examples.Strategies.EfficiencyTrend", "payload": { "strategyId": "EfficiencyTrend-001", "marketKey": "bx-market:v2/SIM/BTCUSDT", "candleSeries": "bx-candle:v2/SIM/BTCUSDT/minute/1/last/provider", "fastPeriod": 12, "slowPeriod": 48, "efficiencyPeriod": 20, "entryEfficiency": 0.45, "exitEfficiency": 0.25, "tradeSize": 0.01 } } ],
+  "outputDirectory": "./reports"
+}
