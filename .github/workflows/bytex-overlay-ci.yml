@@ -1,0 +1,22 @@
+name: Bytex ER overlay CI
+on: {push: {branches: [bytex-er-ci-evidence]}, workflow_dispatch:}
+permissions: {contents: read}
+jobs:
+ test:
+  runs-on: ubuntu-latest
+  timeout-minutes: 30
+  steps:
+   - uses: actions/checkout@v4
+     with: {path: overlay-repo}
+   - uses: actions/checkout@v4
+     with: {repository: BYTEX-TRADE/bytex, ref: 0cc833dadc17d5e616a2109f1c7f184541184ab8, path: bytex}
+   - run: cp -r overlay-repo/overlay/. bytex/
+   - uses: actions/setup-dotnet@v4
+     with: {global-json-file: bytex/global.json}
+   - working-directory: bytex
+     run: |
+      dotnet restore
+      dotnet build --no-restore --configuration Release
+      dotnet test tests/Bytex.Indicators.Tests --no-build --configuration Release
+      dotnet test tests/Bytex.Documents.Tests --no-build --configuration Release
+      dotnet test --no-build --configuration Release
