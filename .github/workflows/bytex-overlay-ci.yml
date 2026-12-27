@@ -1,5 +1,5 @@
 name: Bytex ER overlay CI
-on: {push: {branches: [bytex-er-ci-evidence]}, workflow_dispatch:}
+on: {push: {branches: [bytex-er-ci-evidence]}, workflow_dispatch: {}}
 permissions: {contents: read}
 jobs:
  test:
