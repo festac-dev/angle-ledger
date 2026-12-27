@@ -1,22 +1,41 @@
 name: Bytex ER overlay CI
-on: {push: {branches: [bytex-er-ci-evidence]}, workflow_dispatch: {}}
+on:
+  push:
+    branches: [bytex-er-ci-evidence]
+  workflow_dispatch:
 permissions: {contents: read}
 jobs:
- test:
-  runs-on: ubuntu-latest
-  timeout-minutes: 30
-  steps:
-   - uses: actions/checkout@v4
-     with: {path: overlay-repo}
-   - uses: actions/checkout@v4
-     with: {repository: BYTEX-TRADE/bytex, ref: 0cc833dadc17d5e616a2109f1c7f184541184ab8, path: bytex}
-   - run: cp -r overlay-repo/overlay/. bytex/
-   - uses: actions/setup-dotnet@v4
-     with: {global-json-file: bytex/global.json}
-   - working-directory: bytex
-     run: |
-      dotnet restore
-      dotnet build --no-restore --configuration Release
-      dotnet test tests/Bytex.Indicators.Tests --no-build --configuration Release
-      dotnet test tests/Bytex.Documents.Tests --no-build --configuration Release
-      dotnet test --no-build --configuration Release
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: overlay-repo}
+      - uses: actions/checkout@v4
+        with:
+          repository: BYTEX-TRADE/bytex
+          ref: 0cc833dadc17d5e616a2109f1c7f184541184ab8
+          path: bytex
+      - name: Apply overlay
+        run: cp -r overlay-repo/overlay/. bytex/
+      - uses: actions/setup-dotnet@v4
+        with: {global-json-file: bytex/global.json}
+      - name: Restore + build
+        working-directory: bytex
+        run: |
+          dotnet restore
+          dotnet build --no-restore --configuration Release
+      - name: Indicator tests
+        working-directory: bytex
+        run: dotnet test tests/Bytex.Indicators.Tests --no-build --configuration Release --logger "trx;LogFileName=indicators.trx"
+      - name: Document tests
+        working-directory: bytex
+        run: dotnet test tests/Bytex.Documents.Tests --no-build --configuration Release --logger "trx;LogFileName=documents.trx"
+      - name: Full test suite
+        working-directory: bytex
+        run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=all.trx"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: "bytex/**/TestResults/*.trx"
